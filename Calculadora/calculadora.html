@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilos.css">
+
+    <title>Calculadora</title>
+</head>
+<body>
+    <header>
+        <h1>Calculadora</h1>
+    </header>
+
+    <main>
+        <label for="num1">Numero uno:</label>
+        <input type="number" id="num1" placeholder="Numero uno">
+
+        <label for="num2">Numero dos:</label>
+        <input type="number" id="num2" placeholder="Numero dos">
+
+        <label for="operacion">Operación:</label>
+        
+        <select id="operacion">
+            <option value="sumar">Sumar </option>
+            <option value="restar">Restar </option>
+            <option value="multiplicar">Multiplicar </option>
+            <option value="dividir">Dividir</option>
+        </select>
+
+        <button id="btnCalcular">Calcular</button>
+
+        <h2>Resultado:</h2>
+        <p id="resultado"></p>
+    </main>
+
+    <script>
+
+        let botonCalcular = document.getElementById("btnCalcular");
+
+        function calcular() {
+            let num1 = parseFloat(document.getElementById("num1").value);
+            let num2 = parseFloat(document.getElementById("num2").value);
+            let operacion = document.getElementById("operacion").value;
+            let resultado;
+
+
+            switch (operacion) {
+                case "sumar":
+                    resultado = num1 + num2;
+                    break;
+                case "restar":
+                    resultado = num1 - num2;
+                    break;
+                case "multiplicar":
+                    resultado = num1 * num2;
+                    break;
+                case "dividir":
+                    if (num2 === 0) {
+                        alert("No se puede dividir entre 0");
+                        return;
+                    }
+                    resultado = num1 / num2;
+                    break;
+
+                default:
+                    alert("Selecciona una operación válida.");
+                    return;
+            }
+
+            document.getElementById("resultado").textContent = resultado;
+            console.log("El resultado es: " + resultado);
+        }
+
+        botonCalcular.addEventListener("click", calcular);
+    </script>
+</body>
+</html>
